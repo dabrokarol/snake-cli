@@ -1,8 +1,14 @@
+# class with a snake, 
+# requires to be initialized and maybe in future 
+# will be used to create more than one object
+
 class snek:
     def __init__(self, maparr, snekarr=[], dir="WEST") -> None:
         self.tail = snekarr
         self.dir = dir
-        self.map = maparr
+        # it's a reference to map from gamemap and somehow works
+        # TODO: should it be changed to a getter from map module?
+        self.map = maparr 
 
     # return how many points to add, -1 means losing
     def checkmap(self, head):
@@ -12,15 +18,15 @@ class snek:
 
         #TODO: check if map is passed as copy or by reference
         if self.map[y][x] > 0:
-            #everything over zero is obstruction, under zero are points n stuff
+            #everything over zero is obstacle, under zero are apples
             return -1
         elif self.map[y][x] < 0:
             return -self.map[y][x]
         else:
             return 0
 
-
-    def advance(self):
+    # moves snek one square forward
+    def forward(self):
         head = self.tail[-1]
 
         dir = self.dir
@@ -33,16 +39,17 @@ class snek:
         elif dir == "SOUTH":
             head = (head[0], head[1] + 1)
 
-        self.tail.append(head)
-
-        check = self.checkmap(head)
+        result = self.checkmap(head)
         
-        if check == -1:
+        if result == -1:
             return -1
-        elif check > 0:
-            return check
+        elif result > 0:
+            self.tail.append(head)
+            return result
         else:
-            self.tail.pop(0) #with no additional point end of the tail moves
+            self.tail.append(head)
+            # end of the tail moves
+            self.tail.pop(0)
             return 0
         
     def changedirection(self, direction):

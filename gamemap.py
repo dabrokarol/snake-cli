@@ -1,5 +1,7 @@
+# this module manages game map in a numerical sense
+# it stores all data required for a game to play (map an objects on it)
+
 import numpy as np
-import os
 import random
 
 from terminalowe import terminal
@@ -8,8 +10,6 @@ square_size = 30
 squares_x = 25
 squares_y = 15
 
-terminal_size = os.get_terminal_size()
-
 maparr = np.zeros(shape=(squares_y+2, squares_x+2))
 obstacles = [(10,10),(11,10),(9,10), (20,10)]
 snek = [(15,10),(16,10),(17,10),(17,11),(17,12)] #head at the end
@@ -17,8 +17,6 @@ japko = (20,15)
 points = 0
 
 
-
-    
 def zrob_japko():
     while True:
         x = random.randint(1,squares_x)

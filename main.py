@@ -1,25 +1,26 @@
-# import sys
+# this module is used to run the whole simulation, it should not containt new 
+# functions beside main and should rely on other modules
+
+## libraries
 import curses
 import time
 import numpy as np
 # import pygame
-# import keyboard
 
+## modules
 import gamemap as gm
 from waz import snek
 
 def main(stdscr):
     gm.terminal(stdscr)
-
     snek1 = snek(maparr=gm.maparr, snekarr=gm.snek, dir="WEST")
-
-    #init
     gm.update_map()
+
 
     def run(dt = 1, running = True, lost = False):
         while running:
             if not lost:
-                result = snek1.advance()
+                result = snek1.forward()
                 if result == -1:
                     lost = True
                 elif result > 0:
