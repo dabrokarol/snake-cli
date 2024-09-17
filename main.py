@@ -30,6 +30,7 @@ def main(stdscr):
                 gm.update_map()
                 gm.print_window(lost)
 
+            dir = snek1.dir
             for i in range(10):
                 ch = gm.terminal.getkey()
                 match ch:
@@ -37,15 +38,16 @@ def main(stdscr):
                         running = False
                         break
                     case "a":
-                        snek1.changedirection("WEST")
+                        dir = "WEST"
                     case "w":
-                        snek1.changedirection("NORTH")
+                        dir = "NORTH"
                     case "s":
-                        snek1.changedirection("SOUTH")
+                        dir = "SOUTH"
                     case "d":
-                        snek1.changedirection("EAST")
+                        dir = "EAST"
 
                 time.sleep(dt/10)
+            snek1.changedirection(dir)
 
     run(dt=0.3)
 
