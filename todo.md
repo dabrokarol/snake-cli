@@ -9,4 +9,8 @@
 - 
 
 ## pygame lub opengl -> interfejs graficzny
+- opengl będzie ciekawszy pod kątem nauki i bardziej versatile
 - 
+
+## stworzenie autonomicznego węża?
+- prosty bfs po gridzie do jabłka, z wliczonym przesuwaniem się przezskód
