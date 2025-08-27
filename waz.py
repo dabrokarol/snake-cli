@@ -6,17 +6,11 @@ class snek:
     def __init__(self, maparr, snekarr=[], dir="WEST") -> None:
         self.tail = snekarr
         self.dir = dir
-        # it's a reference to map from gamemap and somehow works
-        # TODO: should it be changed to a getter from map module?
         self.map = maparr 
 
     # return how many points to add, -1 means losing
     def checkmap(self, head):
         x, y = head
-
-        # print(head, self.map[y][x])
-
-        #TODO: check if map is passed as copy or by reference
         if self.map[y][x] > 0:
             #everything over zero is obstacle, under zero are apples
             return -1
